@@ -126,7 +126,7 @@ def load_env(path=None):
 
 
 REAL_PROVIDERS = {"groq": ("GROQ_API_KEY", "GROQ_MODEL", "openai/gpt-oss-120b"), "anthropic": ("ANTHROPIC_API_KEY", "ANTHROPIC_MODEL", "claude-haiku-5-5"), "openai": ("OPENAI_API_KEY", "OPENAI_MODEL", "gpt-4o-mini"),
-                  "gemini": ("GOOGLE_API_KEY", "GEMINI_MODEL", "gemini-2.5-flash"), "ollama": (None, "OLLAMA_MODEL", "llama3.2:3b")}
+                  "gemini": ("GOOGLE_API_KEY", "GEMINI_MODEL", "gemini-3.5-flash-lite"), "ollama": (None, "OLLAMA_MODEL", "llama3.2:3b")}
 
 
 def provider():
