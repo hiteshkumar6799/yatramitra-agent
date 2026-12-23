@@ -29,9 +29,9 @@ HERE = pathlib.Path(__file__).resolve().parent
 CITIES, DATES = sorted(travel_data.CITIES), travel_data.DATES
 
 # --- 1. Which model? A real one if there is a key, the stand-in if not -----------------------------------------------------------
-fw.load_env()                                                      # reads .env on a laptop; on Render the settings are already there
-KEY = os.environ.get("GROQ_API_KEY", "").strip().replace("your-key-here", "")
-os.environ.setdefault("AGENT_PROVIDER", "groq" if KEY else "scripted")
+fw.load_env()
+KEY = os.environ.get("GOOGLE_API_KEY", "").strip().replace("your-key-here", "")
+os.environ["AGENT_PROVIDER"] = "gemini" if KEY else "scripted"
 NOTE = ""
 try:
     run = fw.runner()                                              # run(registry, request); a real model is pinged once here
@@ -41,7 +41,7 @@ except SystemExit as e:                                            # a wrong key
     run = fw.runner()
 PROVIDER = fw.provider()
 REAL = PROVIDER not in ("scripted", "selftest")
-MODEL = f"Groq: {fw.model_name()}" if REAL else "scripted stand-in (not a real LLM)"
+MODEL = f"Gemini: {fw.model_name()}" if REAL else "scripted stand-in (not a real LLM)"
 
 ACCESS_CODE = os.environ.get("ACCESS_CODE", "").strip()
 MAX_PER_MINUTE = int(os.environ.get("MAX_PLANS_PER_MINUTE", 6))    # a real model costs calls: a limit for the whole app
